@@ -1,9 +1,9 @@
 class Solution {
     public int firstMissingPositive(int[] nums) {
-        if(nums.length == 1){
-            if(nums[0] == 1) return 2;
-            return 1;
-        }
+        // if(nums.length == 1){
+        //     if(nums[0] == 1) return 2;
+        //     return 1;
+        // }
         int index = 0;
         while(index < nums.length){
             int j = nums[index] - 1;
