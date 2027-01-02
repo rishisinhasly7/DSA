@@ -15,42 +15,27 @@
  */
 class Solution {
     public List<List<Integer>> levelOrderBottom(TreeNode root) {
-         List<List<Integer>> ans = new ArrayList<>();
-        if(root == null){
-            return ans;
-        }
-
-        ans.add(new ArrayList<>(Arrays.asList(root.val)));
+        List<List<Integer>> ans = new ArrayList<>();
 
         Queue<TreeNode> queue = new LinkedList<>();
-
-        queue.add(root.left);
-        queue.add(root.right);
-
-  
-
+        queue.offer(root);
         while(!queue.isEmpty()){
             List<Integer> temp = new ArrayList<>();
             int size = queue.size();
             for(int i=0;i<size;i++){
                 TreeNode t = queue.poll();
-                if(t != null && t.left != null){
-                    queue.add(t.left);
-                }
                 if(t != null && t.right != null){
-                    queue.add(t.right);
+                    queue.offer(t.right);
+                }
+                if(t != null && t.left != null){
+                    queue.offer(t.left);
                 }
                 if(t != null){
-                    temp.add(t.val);
+                    temp.add(0 , t.val);
                 }
-                
             }
-            if(!temp.isEmpty()){
-                 ans.add(temp);
-            }
-           
+            if(!temp.isEmpty()) ans.add(0 , temp);
         }
-        Collections.reverse(ans);
         return ans;
     }
 }
